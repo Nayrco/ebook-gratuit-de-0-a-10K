@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De 0 à 10 000 Abonnés — Guide Gratuit | Nayr.co</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #07070F;
+    --card: #0F0F1A;
+    --card2: #141421;
+    --purple: #7C3AED;
+    --purple2: #6D28D9;
+    --glow: #A78BFA;
+    --glow2: #C4B5FD;
+    --pink: #EC4899;
+    --white: #F8F7FF;
+    --dim: #94A3B8;
+    --border: rgba(167,139,250,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── Background glows ── */
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-glow-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(109,40,217,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: drift1 12s ease-in-out infinite alternate;
+  }
+  .bg-glow-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%);
+    bottom: 100px; left: -80px;
+    animation: drift2 15s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,40px) scale(1.1); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-20px,30px) scale(1.05); } }
+
+  /* ── Main layout ── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: relative;
+    z-index: 10;
+    padding: 24px 0;
+    text-align: center;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--glow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 60px 0 50px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--glow2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(44px, 10vw, 72px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 .white { color: var(--white); }
+  .hero h1 .purple { color: var(--glow); }
+  .hero h1 .pink { color: var(--pink); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--dim);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+
+  /* ── Ebook mockup ── */
+  .mockup-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .mockup {
+    width: 240px;
+    height: 320px;
+    background: linear-gradient(135deg, #1A0A3E 0%, #0F0F1A 50%, #1A0A3E 100%);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow:
+      0 0 0 1px rgba(167,139,250,0.1),
+      0 40px 80px -20px rgba(109,40,217,0.4),
+      0 0 60px rgba(109,40,217,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .mockup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(167,139,250,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .mockup-top-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+  }
+  .mockup-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--glow);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+  .mockup-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--glow);
+    margin-bottom: 4px;
+  }
+  .mockup-arrow {
+    font-size: 28px;
+    color: var(--dim);
+    margin: 4px 0;
+  }
+  .mockup-10k {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .mockup-sub {
+    font-size: 11px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .mockup-brand {
+    position: absolute;
+    bottom: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(167,139,250,0.4);
+    text-transform: uppercase;
+  }
+  .mockup-shadow {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(109,40,217,0.4) 0%, transparent 70%);
+    filter: blur(10px);
+  }
+
+  /* ── Form ── */
+  .form-section {
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .form-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+  }
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .form-subtitle {
+    font-size: 14px;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .input-wrap {
+    position: relative;
+  }
+  .input-wrap input {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-wrap input::placeholder { color: rgba(148,163,184,0.5); }
+  .input-wrap input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+  }
+
+  .btn-main {
+    width: 100%;
+    background: linear-gradient(135deg, var(--purple) 0%, #9333EA 50%, var(--pink) 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 24px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: gradientShift 4s ease infinite;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(124,58,237,0.4);
+  }
+  .btn-main:active { transform: translateY(0); }
+
+  .privacy-note {
+    font-size: 12px;
+    color: rgba(148,163,184,0.5);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ── What's inside ── */
+  .inside-section {
+    padding: 60px 0;
+    animation: fadeUp 0.6s ease 0.5s both;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--glow);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 6vw, 36px);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 40px;
+  }
+  .section-title span { color: var(--glow); }
+
+  .chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chapter {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .chapter:hover {
+    border-color: rgba(167,139,250,0.4);
+    transform: translateX(4px);
+  }
+  .chapter-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--glow);
+    opacity: 0.6;
+    min-width: 28px;
+    padding-top: 2px;
+  }
+  .chapter-content {}
+  .chapter-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+  .chapter-desc {
+    font-size: 13px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  /* ── Stats ── */
+  .stats-section {
+    padding: 40px 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    opacity: 0.6;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: var(--glow);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── For who ── */
+  .forwho-section {
+    padding: 40px 0 60px;
+  }
+  .checks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    background: rgba(124,58,237,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--glow);
+    font-weight: 700;
+  }
+  .check-text {
+    font-size: 14px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+  .check-text strong { color: var(--white); font-weight: 500; }
+
+  /* ── CTA bottom ── */
+  .cta-bottom {
+    padding: 50px 0 80px;
+    text-align: center;
+  }
+  .cta-box {
+    background: linear-gradient(135deg, rgba(109,40,217,0.2) 0%, rgba(236,72,153,0.1) 100%);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 24px;
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(167,139,250,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .cta-box p {
+    font-size: 16px;
+    color: var(--dim);
+    margin-bottom: 32px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border: none;
+    border-radius: 12px;
+    padding: 18px 40px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.3);
+  }
+  .btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(124,58,237,0.5);
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--glow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  footer p {
+    font-size: 12px;
+    color: rgba(148,163,184,0.4);
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 10px 0;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-val { font-size: 26px; }
+    .form-wrap { padding: 24px 20px; }
+    .mockup { width: 200px; height: 270px; }
+    .mockup-num { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">nayr.co</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      Guide 100% gratuit
+    </div>
+
+    <h1>
+      <span class="white">0 à</span><br>
+      <span class="purple">10 000</span><br>
+      <span class="white">abonnés.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Le plan exact pour bâtir une <strong>vraie audience</strong> sur Instagram —
+      même si tu pars de zéro, même si tu n'es pas connu.
+    </p>
+
+    <!-- Mockup -->
+    <div class="mockup-wrap">
+      <div class="mockup">
+        <div class="mockup-top-line"></div>
+        <div class="mockup-tag">Guide Gratuit</div>
+        <div class="mockup-num">0</div>
+        <div class="mockup-arrow">↓</div>
+        <div class="mockup-10k">10K</div>
+        <div class="mockup-sub">Le plan complet<br>semaine par semaine</div>
+        <div class="mockup-brand">nayr.co</div>
+      </div>
+      <div class="mockup-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-title">Télécharge ton guide gratuit</div>
+      <div class="form-subtitle">Reçois-le directement dans ta boîte mail</div>
+
+      <div class="input-group">
+        <div class="input-wrap">
+          <input type="text" placeholder="Ton prénom" />
+        </div>
+        <div class="input-wrap">
+          <input type="email" placeholder="Ton adresse email" />
+        </div>
+      </div>
+
+      <button class="btn-main">
+        Je veux mon guide gratuit →
+      </button>
+
+      <div class="privacy-note">🔒 Zéro spam. Tu peux te désabonner à tout moment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-val">8</div>
+        <div class="stat-lbl">Semaines</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">10K</div>
+        <div class="stat-lbl">Objectif</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">6</div>
+        <div class="stat-lbl">Chapitres</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section class="inside-section">
+  <div class="container">
+    <div class="section-label">Ce que tu vas apprendre</div>
+    <h2 class="section-title">Tout ce qu'il y a<br><span>dans ce guide</span></h2>
+
+    <div class="chapters">
+      <div class="chapter">
+        <div class="chapter-num">01</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Crée un profil qui donne envie de s'abonner</div>
+          <div class="chapter-desc">Photo, bio, nom optimisé — les 4 éléments qui convertissent en 5 secondes.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">02</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Publie du contenu que les gens veulent partager</div>
+          <div class="chapter-desc">Les formats, la fréquence, 30 idées de contenus pour démarrer tout de suite.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">03</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Comprends l'algorithme — travaille avec lui</div>
+          <div class="chapter-desc">Ce qu'il mesure vraiment et comment l'optimiser pour exploser ta portée.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">04</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Fais grossir ton audience plus vite</div>
+          <div class="chapter-desc">5 stratégies concrètes : collabs, cross-posting, engagement stratégique...</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">05</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Transforme tes abonnés en vraie communauté</div>
+          <div class="chapter-desc">Fidélisation, Stories, engagement — 1000 fans engagés valent plus que 50K passifs.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">06</div>
+        <div class="chapter-content">
+          <div class="chapter-title">Plan d'action 8 semaines — semaine par semaine</div>
+          <div class="chapter-desc">Exactement quoi faire chaque semaine. Une checklist à cocher au fur et à mesure.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="margin:0 24px;"></div>
+
+<!-- FOR WHO -->
+<section class="forwho-section">
+  <div class="container">
+    <div class="section-label">Pour qui ?</div>
+    <h2 class="section-title">Ce guide est fait<br><span>pour toi si...</span></h2>
+
+    <div class="checks">
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><strong>Tu démarres de zéro</strong> et tu ne sais pas par où commencer sur les réseaux sociaux.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><strong>Tu postes déjà</strong> mais ton audience ne grandit pas et tu ne comprends pas pourquoi.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><strong>Tu veux une vraie méthode</strong> — pas des conseils vagues, un plan concret étape par étape.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><strong>Tu veux du gratuit</strong> — sans payer de pub, sans tricher, sans acheter des abonnés.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-bottom">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Prêt à atteindre<br>tes 10 000 abonnés ?</h2>
+      <p>Télécharge le guide gratuitement et commence dès aujourd'hui.</p>
+      <a href="#" class="btn-cta" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        Je télécharge maintenant →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">nayr.co</div>
+    <p>© 2025 Nayr.co — Tous droits réservés</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.chapter, .check-item, .stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
